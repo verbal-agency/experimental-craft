@@ -169,3 +169,7 @@ Counting can't say whether a cap mattered, only reading the next steps can. A ra
 - **Wrong is judged against the base commit.** Claims after the agent edited the file are excluded. A name inside a comment or string counts as present for "not used" claims.
 - **About 21% of the dataset.** Shard 0 in full plus one block from each other shard, 781 of 3,591 tasks. 28 wrong claims is still too few to compare models, and the share of wrong claims depends heavily on which tasks are included.
 - **The check is automatic.** It counts any occurrence of the name, so claims about a specific kind of thing ("module", "subclass") can be marked wrong when the name appears in another role. About 1 in 7 of the wrong claims I read were doubtful in this way.
+
+### Optional uncapped replay
+
+The root quickstart reads no third-party shell commands. The separate replay utility is intended for reviewed inputs in a disposable environment, without credentials or writable personal files. Its command filter is not a sandbox. New replay rows distinguish `ok`, `no_matches`, `unsupported`, `timeout` and `execution_error`. A failed pipeline stage invalidates the measurement even when a later stage returns success. Older checked-in runs retain their original labels and have not been remeasured.

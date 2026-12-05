@@ -36,9 +36,7 @@ def fired_in_window(events):
 
 
 def window_gaps(sub):
-    lo, hi = WINDOW
-    return [(max(g["span"][0], lo), min(g["span"][1], hi)) for g in sub.gaps
-            if g["span"][0] < hi and g["span"][1] > lo]
+    return sub.gaps_in(WINDOW)
 
 
 def decide(design, case):

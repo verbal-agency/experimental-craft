@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -141,6 +142,21 @@ class Harnesses(unittest.TestCase):
 
 
 class Rerun(unittest.TestCase):
+    def test_search_outcomes(self):
+        from unittest.mock import patch
+        import subprocess
+        with tempfile.TemporaryDirectory() as tree:
+            Path(tree, "sample").write_text("hello\n")
+            def replay(cmd):
+                return rerun.run(rerun.replay_stages(cmd), tree)
+            self.assertEqual(replay("grep hello sample | head"), ("ok", ["hello"]))
+            self.assertEqual(replay("grep absent sample | head"), ("no_matches", []))
+            self.assertEqual(replay("grep hello missing | sort | head"), ("execution_error", []))
+            self.assertEqual(replay("cat missing | grep hello | head"), ("execution_error", []))
+            self.assertEqual(replay("python script.py | head"), ("unsupported", []))
+            with patch.object(rerun.subprocess, "run", side_effect=subprocess.TimeoutExpired("grep", 60)):
+                self.assertEqual(replay("grep hello sample | head"), ("timeout", []))
+
     def test_strip_cap_removes_only_the_head(self):
         self.assertEqual(rerun.strip_cap('grep -rn "a\\|b" src | head -20'), "grep -rn 'a\\|b' src")
         self.assertEqual(rerun.strip_cap('find . -name "*.py" | grep -E "(x|y)" | head'), "find . -name '*.py' | grep -E '(x|y)'")

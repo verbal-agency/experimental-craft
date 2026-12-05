@@ -18,7 +18,7 @@ cut, cat or head/tail. No redirection, command substitution or other programs.
 Anything else is skipped and counted. The agent ran in the task's Docker image
 after its own edits, so a re-run on the base commit is an approximation.
 
-Run: python3 -I trajectories/rerun.py capped.jsonl swe_bench_verified.parquet <work dir> --out rerun.jsonl
+Run: python3 -I trajectories/rerun.py capped.jsonl swe_bench_verified.parquet <work dir> --runs-dir <raw trajectories> --out rerun.jsonl
 """
 import argparse
 import json
@@ -62,7 +62,7 @@ def tokens(cmd):
     return list(lex)
 
 
-def strip_cap(cmd):
+def replay_stages(cmd):
     """Remove the head stage that capped a search. Returns None if the command is not safe to run.
 
     Parsing is quote-aware, so a `|` inside a grep pattern is not a pipe.
@@ -104,18 +104,43 @@ def strip_cap(cmd):
                 prog = next((t for t in st[1:] if not t.startswith("-")), "")
                 if prog not in ("grep", "egrep", "wc"):
                     return None
-        kept.append(" | ".join(shlex.join(s) for s in stages))
-    return " && ".join(kept) if kept else None
+        kept.append(stages)
+    return kept or None
 
 
-def run(cmd, tree):
-    cmd = cmd.replace("/testbed", tree)
+def strip_cap(cmd):
+    stages = replay_stages(cmd)
+    return " && ".join(" | ".join(map(shlex.join, pipeline)) for pipeline in stages) if stages else None
+
+
+def run(stages, tree, timeout=60):
+    """Check each pipeline stage; grep exit 1 means no match, even before a successful wc."""
+    if not stages:
+        return "unsupported", []
+    script = []
+    for pipeline in stages:
+        pipeline = [[arg.replace("/testbed", os.fspath(tree)) for arg in argv] for argv in pipeline]
+        script.append(" | ".join(map(shlex.join, pipeline)))
+        script.append('rc=("${PIPESTATUS[@]}")')
+        for i, argv in enumerate(pipeline):
+            allowed = "1" if argv[0] in ("grep", "egrep", "fgrep") else "0"
+            script.append(f'(( rc[{i}] <= {allowed} )) || exit 2')
+        # Preserve the existing && semantics between commands. An empty upstream
+        # grep feeding a successful count is still a successful measurement.
+        script.append(f'(( rc[{len(pipeline) - 1}] == 0 )) || exit 1')
     try:
-        p = subprocess.run(["bash", "-c", f"cd {shlex.quote(tree)} && {cmd}"], capture_output=True, text=True,
-                           timeout=60, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
+        p = subprocess.run(["bash", "-c", "\n".join(script)], cwd=tree, capture_output=True,
+                           text=True, timeout=timeout, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"})
     except subprocess.TimeoutExpired:
-        return None
-    return [l for l in p.stdout.splitlines() if l.strip()]
+        return "timeout", []
+    except (OSError, UnicodeError):
+        return "execution_error", []
+    if p.returncode not in (0, 1):
+        return "execution_error", []
+    if p.returncode == 1:
+        return "no_matches", []
+    lines = [line for line in p.stdout.splitlines() if line.strip()]
+    return ("ok" if lines else "no_matches"), lines
 
 
 def files_in(lines, tree):
@@ -149,17 +174,15 @@ def main(argv=None):
     with open(args.out, "w") as f:
         for r in rows:
             t = tasks.loc[r["instance_id"]]
-            safe = strip_cap(r["command"])
-            if safe is None:
+            safe = replay_stages(r["command"])
+            if not safe:
                 skipped += 1
-                r["rerun"] = "skipped: not a plain search pipeline"
+                r["rerun"] = "unsupported"
                 f.write(json.dumps(r) + "\n")
                 continue
             tree = checkout(args.work, t.repo, t.base_commit)
-            lines = run(safe, tree)
-            if lines is None:
-                r["rerun"] = "timeout"
-            else:
+            r["rerun"], lines = run(safe, tree)
+            if r["rerun"] in ("ok", "no_matches"):
                 gold = gold_files(t.patch)
                 trace = traces[(r["model"], r["instance_id"])]
                 cmd, received = trace[r["index"]]
@@ -173,7 +196,7 @@ def main(argv=None):
                 before = " ".join(cmds[:r["index"]])
                 hit = sorted(g for g in gold if g in hidden_files)
                 named = lambda g, text: g in text or os.path.basename(g) in text
-                r.update({"rerun": "ok", "total_lines": len(lines), "hidden_lines": len(hidden),
+                r.update({"total_lines": len(lines), "hidden_lines": len(hidden),
                           "hidden_files": len(hidden_files), "gold_hidden": hit,
                           "gold_visible": sorted(g for g in gold if g in visible),
                           "gold_hidden_opened_later": {g: named(g, later) for g in hit},

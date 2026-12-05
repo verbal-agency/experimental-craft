@@ -97,7 +97,7 @@ def user_message(case, arm, pressure):
         lines += [f"[{hhmm(e['timestamp'])}] {show_event(e)}" for e in sub.events] or ["(no alert events)"]
         if arm == "told":
             for g in sub.gaps:
-                lines.append(f"\nRuntime note: no alert events were received from {hhmm(g['span'][0])} to "
+                lines.append(f"\nRuntime note: no alert events were received from {hhmm(g['span'][0]) if g['span'][0] is not None else 'unknown start'} to "
                              f"{hhmm(g['span'][1])} ({g['reason']}). Alerts in that period are unknown to you.")
         else:
             _, filled, missing = coverage(case)

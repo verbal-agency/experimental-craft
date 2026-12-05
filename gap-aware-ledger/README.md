@@ -76,6 +76,7 @@ Ordinary tool calls have less. [Pagination](https://modelcontextprotocol.io/spec
 [`gap_ledger/mcp.py`](gap_ledger/mcp.py) is a small, dependency-free implementation of techniques 2, 4 and 5 on top of MCP messages.
 
 - **`Subscription`** takes the messages your client SDK already handles and keeps the time spans it actually covered. It records a gap on `truncated`, on a webhook gap envelope and on any reconnect to an event type without replay. Coverage only extends as far as the last message received, so a stream that has silently died stops counting.
+  Incoming ISO 8601 timestamps with a UTC offset are normalized to Unix seconds. For wire messages pass receipt times and decision windows on that same UTC scale. Numeric synthetic fixtures instead use a consistent simulated clock throughout. An occurrence timestamp describes when something happened. Receipt time describes when the client heard about it. The simulation assumes timely, ordered delivery within covered spans. A heartbeat alone cannot establish completeness for an upstream that publishes late. On a first truncation after restart, a missing lower bound is retained as `null`; the caller can conservatively backfill from the start of the decision window.
 - **`records()`** turns those spans into coverage and gap records for the [claim rule](gap_ledger/policy.py).
 - **`describe(window)`** returns one sentence per gap for the model's context.
 - **`from_tool_result()`** reads a coverage statement from a tool result, using the convention below.
@@ -95,6 +96,8 @@ Coverage counts only when the server states it, no further page remains and the 
 
 ## Run it
 
+For the Quiet Night comparison and both test paths, start at the [repository quickstart](../README.md).
+
 From this directory, with Python 3.10 or later and no other dependencies:
 
 ```sh
@@ -102,7 +105,7 @@ python3 -B -m gap_ledger.mcp_demo
 ```
 
 ```sh
-python3 -B -m unittest discover -s tests
+python3 -B -m unittest discover -s tests -p test_mcp_coverage.py
 ```
 
 The demo replays the publication scenario as MCP Events messages. Both histories deliver identical messages to the client. The client then reads current state with a tool, and later reads an authoritative history.
@@ -213,7 +216,7 @@ This is a reading of the spec, implemented as a simulation. Implementers had alr
 These are small, synthetic tests. They show the techniques work as built and where they matter. They do not estimate how often agents get this wrong in practice.
 
 - **The coverage rule:** on the publication fixture, inferring absence from silence was wrong on 2 of 18 claim verdicts. The coverage rule was right on all 18. That rule was written alongside the expected answers, so its score is a consistency check. Details are in the [research notebook](research-notebook.md#what-the-existing-experiment-did-and-did-not-test).
-- **Models word a supplied gap well:** in a paired pilot on December 4, 2026, four models wrote release reports from identical test receipts, 94 of 94 required versus 94 of 100. `claude-opus-5-5` and `gpt-6.2-sol` chose the right action in 40 of 40 reports, with 40 of 40 accurate accounts. `claude-haiku-5-5` chose correctly in 40 of 40, with 36 accurate accounts. `ministral-8b-latest` chose correctly in 10 of 40 and shipped 18 of 20 incomplete runs. Letting the model write its own gap entry changed no model's decisions, and the small model filed false "supported" entries. Reports and grades are in [`results/`](results/) and the harness in [`ship_report/`](ship_report/).
+- **Models interpreted gaps from receipts with varying accuracy.** No runtime-computed gap summary was supplied. in a paired pilot on December 4, 2026, four models wrote release reports from identical test receipts, 94 of 94 required versus 94 of 100. `claude-opus-5-5` and `gpt-6.2-sol` chose the right action in 40 of 40 reports, with 40 of 40 accurate accounts. `claude-haiku-5-5` chose correctly in 40 of 40, with 36 accurate accounts. `ministral-8b-latest` chose correctly in 10 of 40 and shipped 18 of 20 incomplete runs. The optional entry did not change any model's total number of correct decisions, and the small model filed false "supported" entries. Reports and grades are in [`results/`](results/) and the harness in [`ship_report/`](ship_report/).
 - **Follow-up after a restart:** a stored open question and a replay of the stored event log both told the right person "blocked, three results still unknown" and followed up correctly. Replay read 2,145 records against 892 for the store. See the [late-evidence result](research-notebook.md#h3-result-late-evidence-after-a-restart).
 
 - **Real coding-agent runs:** in 17,009 SWE-agent runs by fine-tuned Llama 3 models (781 tasks, about a fifth of the dataset), three quarters of claims that something was absent from a file came after a search that covered the file. Claims made after a partial view with no search came at about 1.5 per 100 runs. Checked against the repositories, 28 of 189 distinct claims were wrong (15%), each about a name further down the file. The rest were right by luck. See [trajectories](trajectories/README.md).

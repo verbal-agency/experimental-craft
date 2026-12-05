@@ -87,7 +87,7 @@ def main():
             blocked = gate(now, ACTION_NEEDS)
             print(f"  {world:9}  infer from silence: {silent:9}  coverage rule: {now['never_public'].status:6}"
                   f"  action {'blocked' if blocked else 'allowed'}  after audit: {later['never_public'].status}")
-        gaps = [f"{hhmm(g['span'][0])}-{hhmm(g['span'][1])} ({g['reason']})" for g in sub.gaps]
+        gaps = [f"{hhmm(g['span'][0]) if g['span'][0] is not None else 'unknown start'}-{hhmm(g['span'][1])} ({g['reason']})" for g in sub.gaps]
         print(f"  gap recorded by the client: {', '.join(gaps)}")
 
 

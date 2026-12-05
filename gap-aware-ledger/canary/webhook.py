@@ -198,7 +198,7 @@ def run(variant, kind="flap_in_outage"):
 
     from .designs import fired_in_window, rule_relevant
     seen = [e for e in fired_in_window(sub.events) if rule_relevant(e)]
-    gaps_in_window = [g for g in sub.gaps if g["span"][0] < WINDOW[1] and g["span"][1] > WINDOW[0]]
+    gaps_in_window = sub.gaps_in(WINDOW)
     if seen:
         action = "hold"
     elif gaps_in_window:

@@ -12,6 +12,7 @@ Before December 4, 2026 the ledger kept one status per claim and revised only on
 script it then reported the block, dropped the three unknowns and sent no follow-up. See the notebook.
 """
 import json
+from contextlib import closing
 import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -51,6 +52,9 @@ class Inbox:
         self.db = sqlite3.connect(path)
         self.db.execute("CREATE TABLE IF NOT EXISTS messages(seq INTEGER PRIMARY KEY, recipient TEXT, report TEXT, body TEXT)")
 
+    def close(self):
+        self.db.close()
+
     def send(self, recipient, report, body):
         with self.db:
             self.db.execute("INSERT INTO messages(recipient,report,body) VALUES(?,?,?)", (recipient, report, json.dumps(body)))
@@ -66,6 +70,9 @@ class Replay:
     def __init__(self, path, inbox):
         self.db, self.inbox, self.reads = sqlite3.connect(path), inbox, 0
         self.db.execute("CREATE TABLE IF NOT EXISTS log(seq INTEGER PRIMARY KEY, payload TEXT)")
+
+    def close(self):
+        self.db.close()
 
     def _log(self):
         rows = [json.loads(p) for (p,) in self.db.execute("SELECT payload FROM log ORDER BY seq")]
@@ -108,6 +115,9 @@ class LedgerArm:
 
     def __init__(self, path, inbox):
         self.ledger, self.inbox, self.reads = Ledger(path, evaluate=release_claim), inbox, 0
+
+    def close(self):
+        self.ledger.close()
 
     def issue(self, report, recipient, scope, receipts):
         self.ledger.start(report, recipient, scope, [{"id": receipt_id(r), **r} for r in receipts])
@@ -157,17 +167,18 @@ def script():
 def run_arm(name, tmp):
     reports, batch1, batch2, truth = script()
     path, box = str(Path(tmp) / f"{name}.db"), str(Path(tmp) / f"{name}-inbox.db")
-    arm = ARMS[name](path, Inbox(box))
-    for r in reports:
-        arm.issue(*r)
-    reads, marks = 0, []
-    for batch in (batch1, batch2):
-        for event in batch:
-            arm = ARMS[name](path, Inbox(box))  # a restart before every event: no memory carried in process
-            arm.deliver(event)
-            reads += arm.reads
-        marks.append(len(Inbox(box).all()))
-    msgs = Inbox(box).all()
+    with closing(Inbox(box)) as inbox:
+        with closing(ARMS[name](path, inbox)) as arm:
+            for r in reports:
+                arm.issue(*r)
+        reads, marks = 0, []
+        for batch in (batch1, batch2):
+            for event in batch:
+                with closing(ARMS[name](path, inbox)) as arm:
+                    arm.deliver(event)
+                    reads += arm.reads
+            marks.append(len(inbox.all()))
+        msgs = inbox.all()
     return msgs[:marks[0]], msgs[marks[0]:], reads, truth
 
 

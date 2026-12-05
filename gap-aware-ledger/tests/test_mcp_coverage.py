@@ -101,6 +101,37 @@ class PollCoverage(unittest.TestCase):
         sub.poll({"events": batch, "cursor": "c1", "truncated": False, "hasMore": True}, 485)
         self.assertEqual(sub.through, 130)
 
+    def test_first_truncation_survives_without_a_later_event(self):
+        for mode in ("push", "poll", "webhook"):
+            with self.subTest(mode=mode):
+                sub = Subscription("draft.changed", "draft-D", "publisher")
+                if mode == "push":
+                    sub.receive(active("fresh", True), 485)
+                elif mode == "poll":
+                    sub.poll({"events": [], "cursor": "fresh", "truncated": True, "hasMore": False}, 485)
+                else:
+                    sub.receive({"type": "gap", "cursor": "fresh"}, 485)
+                self.assertEqual(sub.gaps[0]["span"], (None, 485))
+                self.assertEqual(sub.covered(), [])
+                self.assertEqual(sub.gaps_in((125, 480)), [(125, 480)])
+                self.assertEqual(sub.gaps_in((490, 510)), [])
+                self.assertIn("unknown start", sub.describe((125, 480))[0])
+                verdict = evaluate(SCOPE, sub.records(kind_of))["never_public"]
+                self.assertEqual(verdict.status, "open")
+                self.assertTrue(verdict.evidence)
+
+    def test_wire_poll_keeps_event_time_separate_from_receipt_time(self):
+        sub = Subscription("draft.changed", "draft-D", "publisher")
+        sub.poll({"events": [], "cursor": "c0"}, "1970-01-01T00:02:00Z")
+        e = {"eventId": "saved", "timestamp": "1970-01-01T01:02:10+01:00",
+             "name": "draft.changed", "data": {"change": "saved"}}
+        sub.poll({"events": [e], "cursor": "c1", "hasMore": True}, 480)
+        self.assertEqual(sub.covered(), [(120, 130)])
+        self.assertEqual(sub.events[-1]["timestamp"], 130)
+        sub.poll({"events": [], "cursor": "c2", "hasMore": False}, 481)
+        self.assertEqual(sub.covered(), [(120, 481)])
+        self.assertIsInstance(e["timestamp"], str)
+
     def test_truncated_poll_records_gap(self):
         sub = Subscription("draft.changed", "draft-D", "publisher")
         sub.poll({"events": [], "cursor": "c0", "truncated": False, "hasMore": False}, 119)
@@ -109,6 +140,19 @@ class PollCoverage(unittest.TestCase):
 
 
 class ToolResults(unittest.TestCase):
+    def test_tool_history_and_push_use_the_same_utc_time(self):
+        sub = Subscription("draft.changed", "draft-D", "publisher")
+        sub.receive(active("c0", False), 120)
+        e = event("e1", "1970-01-01T00:02:10Z", "saved", "c1")
+        sub.receive(e, 140)
+        self.assertEqual(sub.through, 140)
+        self.assertEqual(sub.events[0]["timestamp"], 130)
+        result = {"structuredContent": {"items": [e["params"]], "coverage": {
+            "from": "1970-01-01T00:02:00Z", "to": "1970-01-01T00:02:20Z"}}}
+        item, coverage = from_tool_result(result, "draft-D", "publisher", kind_of)
+        self.assertEqual(item["at"], 130)
+        self.assertEqual(coverage["span"], [120, 140])
+
     def test_coverage_needs_last_page_and_no_error(self):
         body = audit("quiet")
         self.assertTrue(any(r["kind"] == "coverage" for r in from_tool_result(body, "draft-D", "publisher", kind_of)))
