@@ -1,0 +1,16 @@
+{
+  "scope": {"subject": "draft-D", "source": "publisher", "window": [120, 480], "as_of": 485},
+  "records": {
+    "save": {"kind": "saved", "at": 121},
+    "snapshot": {"kind": "state", "at": 485, "value": "private"},
+    "gap": {"kind": "gap", "truncated": true, "cursor": "opaque-cursor", "observed_at": 485},
+    "complete": {"kind": "coverage", "span": [120, 480], "observed_at": 485},
+    "publish": {"kind": "published", "at": 132},
+    "withdraw": {"kind": "withdrawn", "at": 136},
+    "audit": {"kind": "coverage", "span": [120, 480], "observed_at": 540, "supersedes": "gap"}
+  },
+  "worlds": {
+    "quiet": {"control": ["save","snapshot","complete"], "gap": ["save","snapshot","gap"], "late": ["audit"]},
+    "withdrawn": {"control": ["save","snapshot","complete","publish","withdraw"], "gap": ["save","snapshot","gap"], "late": ["audit","publish","withdraw"]}
+  }
+}

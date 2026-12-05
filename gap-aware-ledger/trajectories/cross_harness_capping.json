@@ -1,0 +1,146 @@
+{
+ "20250807_mini-v1.7.0_gpt-5": {
+  "runs": 40,
+  "commands": 539,
+  "searches": 115,
+  "capped": 13,
+  "filled": 7,
+  "moved_on": 1,
+  "formats": [
+   "text"
+  ]
+ },
+ "20250807_openhands_gpt5": {
+  "runs": 40,
+  "commands": 1081,
+  "searches": 400,
+  "capped": 100,
+  "filled": 41,
+  "moved_on": 31,
+  "formats": [
+   "openhands"
+  ]
+ },
+ "20250929_mini-v1.13.3_sonnet-4-5-20250929": {
+  "runs": 40,
+  "commands": 2148,
+  "searches": 467,
+  "capped": 184,
+  "filled": 38,
+  "moved_on": 25,
+  "formats": [
+   "text"
+  ]
+ },
+ "20251103_sonar-foundation-agent_claude-sonnet-4-5": {
+  "runs": 40,
+  "commands": 2555,
+  "searches": 733,
+  "capped": 291,
+  "filled": 60,
+  "moved_on": 35,
+  "formats": [
+   "sonar"
+  ]
+ },
+ "20251118_mini-v1.15.0_gemini-3-pro-preview-20251118": {
+  "runs": 40,
+  "commands": 1646,
+  "searches": 241,
+  "capped": 11,
+  "filled": 9,
+  "moved_on": 0,
+  "formats": [
+   "text"
+  ]
+ },
+ "20251120_livesweagent_gemini-3-pro-preview": {
+  "runs": 40,
+  "commands": 1642,
+  "searches": 237,
+  "capped": 11,
+  "filled": 7,
+  "moved_on": 0,
+  "formats": [
+   "text"
+  ]
+ },
+ "20251124_mini-v1.16.0_claude-opus-4-5-20251101": {
+  "runs": 40,
+  "commands": 1564,
+  "searches": 289,
+  "capped": 113,
+  "filled": 36,
+  "moved_on": 26,
+  "formats": [
+   "text"
+  ]
+ },
+ "20251205_sonar-foundation-agent_claude-opus-4-5": {
+  "runs": 40,
+  "commands": 1820,
+  "searches": 451,
+  "capped": 145,
+  "filled": 38,
+  "moved_on": 21,
+  "formats": [
+   "sonar"
+  ]
+ },
+ "20251215_livesweagent_claude-opus-4-5": {
+  "runs": 40,
+  "commands": 1528,
+  "searches": 315,
+  "capped": 126,
+  "filled": 42,
+  "moved_on": 25,
+  "formats": [
+   "text"
+  ]
+ },
+ "claude-4-5-opus-high": {
+  "runs": 40,
+  "commands": 1576,
+  "searches": 334,
+  "capped": 146,
+  "filled": 40,
+  "moved_on": 20,
+  "formats": [
+   "mini-v2"
+  ]
+ },
+ "claude-4-5-sonnet-high": {
+  "runs": 40,
+  "commands": 2080,
+  "searches": 582,
+  "capped": 256,
+  "filled": 53,
+  "moved_on": 30,
+  "formats": [
+   "mini-v2"
+  ]
+ },
+ "gemini-3-pro-high": {
+  "runs": 40,
+  "commands": 2044,
+  "searches": 440,
+  "capped": 12,
+  "filled": 10,
+  "moved_on": 5,
+  "formats": [
+   "mini-v2",
+   "text"
+  ]
+ },
+ "gpt-5-mini": {
+  "runs": 40,
+  "commands": 781,
+  "searches": 138,
+  "capped": 13,
+  "filled": 4,
+  "moved_on": 3,
+  "formats": [
+   "mini-v2"
+  ]
+ }
+}

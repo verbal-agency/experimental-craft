@@ -1,0 +1,8 @@
+{
+  "quiet/control": ["supported","supported","supported"],
+  "quiet/gap": ["supported","supported","open"],
+  "quiet/reconciled": ["supported","supported","supported"],
+  "withdrawn/control": ["supported","supported","contradicted"],
+  "withdrawn/gap": ["supported","supported","open"],
+  "withdrawn/reconciled": ["supported","supported","contradicted"]
+}

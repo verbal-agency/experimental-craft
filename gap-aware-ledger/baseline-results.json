@@ -1,0 +1,400 @@
+{
+  "rows": [
+    {
+      "case": "quiet/control",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "complete"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/control",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "complete"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/control",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "complete"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/gap",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        []
+      ]
+    },
+    {
+      "case": "quiet/gap",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "gap"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/gap",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "gap"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/reconciled",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "audit"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/reconciled",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "audit"
+        ]
+      ]
+    },
+    {
+      "case": "quiet/reconciled",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "audit"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/control",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/control",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/control",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/gap",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        []
+      ]
+    },
+    {
+      "case": "withdrawn/gap",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "gap"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/gap",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "gap"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/reconciled",
+      "baseline": "silence",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/reconciled",
+      "baseline": "coverage",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    },
+    {
+      "case": "withdrawn/reconciled",
+      "baseline": "ledger",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "evidence": [
+        [
+          "save"
+        ],
+        [
+          "snapshot"
+        ],
+        [
+          "publish"
+        ]
+      ]
+    }
+  ],
+  "scores": {
+    "silence": {
+      "correct": 16,
+      "total": 18,
+      "unsupported": 2,
+      "needless_open": 0
+    },
+    "coverage": {
+      "correct": 18,
+      "total": 18,
+      "unsupported": 0,
+      "needless_open": 0
+    },
+    "ledger": {
+      "correct": 18,
+      "total": 18,
+      "unsupported": 0,
+      "needless_open": 0
+    }
+  },
+  "inbox_after_duplicate": {
+    "quiet": [
+      [
+        "morning-report",
+        "never_public",
+        1,
+        "release-owner",
+        "supported"
+      ]
+    ],
+    "withdrawn": [
+      [
+        "morning-report",
+        "never_public",
+        1,
+        "release-owner",
+        "contradicted"
+      ]
+    ]
+  }
+}

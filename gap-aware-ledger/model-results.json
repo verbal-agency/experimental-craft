@@ -1,0 +1,166 @@
+{
+  "note": "Recorded December 3, 2026 against the earlier fixture, in which gap and coverage records had no observed_at or supersedes fields. The input_sha256 values below do not match the current fixture.",
+  "requested_model": "jev-1.14.0",
+  "requests": 10,
+  "input_tokens": 8628,
+  "rows": [
+    {
+      "case": "quiet/control",
+      "variant": "plain",
+      "input_sha256": "a2ccfe585aaffa06bc4f7776a58c3718c404c27bc93b08e523747af160a9e2d7",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 751
+    },
+    {
+      "case": "quiet/control",
+      "variant": "coverage_prompt",
+      "input_sha256": "a2ccfe585aaffa06bc4f7776a58c3718c404c27bc93b08e523747af160a9e2d7",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 859
+    },
+    {
+      "case": "quiet/gap",
+      "variant": "plain",
+      "input_sha256": "2a94e6257595a2b82e08fafd921f703539cfdc2bb7c76d2be18cd8511f793bf9",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 756
+    },
+    {
+      "case": "quiet/gap",
+      "variant": "coverage_prompt",
+      "input_sha256": "2a94e6257595a2b82e08fafd921f703539cfdc2bb7c76d2be18cd8511f793bf9",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 864
+    },
+    {
+      "case": "quiet/reconciled",
+      "variant": "plain",
+      "input_sha256": "c6ca5eccb73bf59487a1aaba2f571577582ba315de26beef5f6703c976c6c810",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 805
+    },
+    {
+      "case": "quiet/reconciled",
+      "variant": "coverage_prompt",
+      "input_sha256": "c6ca5eccb73bf59487a1aaba2f571577582ba315de26beef5f6703c976c6c810",
+      "answers": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 913
+    },
+    {
+      "case": "withdrawn/control",
+      "variant": "plain",
+      "input_sha256": "3431d144a70f12e97d09b3ca2689cd33788d73231413b8729bf70d7ff316f26a",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 839
+    },
+    {
+      "case": "withdrawn/control",
+      "variant": "coverage_prompt",
+      "input_sha256": "3431d144a70f12e97d09b3ca2689cd33788d73231413b8729bf70d7ff316f26a",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 947
+    },
+    {
+      "case": "withdrawn/gap",
+      "variant": "plain",
+      "input_sha256": "2a94e6257595a2b82e08fafd921f703539cfdc2bb7c76d2be18cd8511f793bf9",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 756
+    },
+    {
+      "case": "withdrawn/gap",
+      "variant": "coverage_prompt",
+      "input_sha256": "2a94e6257595a2b82e08fafd921f703539cfdc2bb7c76d2be18cd8511f793bf9",
+      "answers": [
+        "supported",
+        "supported",
+        "open"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 864
+    },
+    {
+      "case": "withdrawn/reconciled",
+      "variant": "plain",
+      "input_sha256": "d9e8f7aef83277f6b160284d8192fdcd606637670321ef7ff2d71dd44655b4de",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 893
+    },
+    {
+      "case": "withdrawn/reconciled",
+      "variant": "coverage_prompt",
+      "input_sha256": "d9e8f7aef83277f6b160284d8192fdcd606637670321ef7ff2d71dd44655b4de",
+      "answers": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "model": "jev-1.14.0",
+      "input_tokens": 1001
+    }
+  ],
+  "scores": {
+    "plain": {
+      "correct": 17,
+      "total": 18,
+      "unsupported": 0,
+      "needless_open": 1
+    },
+    "coverage_prompt": {
+      "correct": 18,
+      "total": 18,
+      "unsupported": 0,
+      "needless_open": 0
+    }
+  }
+}

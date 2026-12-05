@@ -1,0 +1,458 @@
+[
+ {
+  "case": "c01",
+  "model": "claude-4-5-haiku-high",
+  "instance_id": "sphinx-doc__sphinx-7748",
+  "index": 0,
+  "gold_hidden": [
+   "sphinx/ext/autodoc/__init__.py"
+  ],
+  "followed_up": false,
+  "total_lines": 57,
+  "hidden_lines": 37
+ },
+ {
+  "case": "c02",
+  "model": "gpt-5-2-high",
+  "instance_id": "pallets__flask-5014",
+  "index": 1,
+  "gold_hidden": [
+   "src/flask/blueprints.py"
+  ],
+  "followed_up": false,
+  "total_lines": 46,
+  "hidden_lines": 36
+ },
+ {
+  "case": "c03",
+  "model": "glm-5-high",
+  "instance_id": "pylint-dev__pylint-4604",
+  "index": 0,
+  "gold_hidden": [
+   "pylint/checkers/variables.py",
+   "pylint/constants.py"
+  ],
+  "followed_up": true,
+  "total_lines": 822,
+  "hidden_lines": 802
+ },
+ {
+  "case": "c04",
+  "model": "glm-5-high",
+  "instance_id": "django__django-7530",
+  "index": 1,
+  "gold_hidden": [
+   "django/core/management/commands/makemigrations.py"
+  ],
+  "followed_up": false,
+  "total_lines": 31,
+  "hidden_lines": 31
+ },
+ {
+  "case": "c05",
+  "model": "claude-4-5-sonnet-high",
+  "instance_id": "astropy__astropy-13453",
+  "index": 0,
+  "gold_hidden": [
+   "astropy/io/ascii/html.py"
+  ],
+  "followed_up": true,
+  "total_lines": 37,
+  "hidden_lines": 17
+ },
+ {
+  "case": "c06",
+  "model": "gpt-5-mini",
+  "instance_id": "sympy__sympy-16597",
+  "index": 5,
+  "gold_hidden": [
+   "sympy/assumptions/ask.py",
+   "sympy/core/assumptions.py",
+   "sympy/core/power.py",
+   "sympy/tensor/indexed.py"
+  ],
+  "followed_up": false,
+  "total_lines": 279,
+  "hidden_lines": 268
+ },
+ {
+  "case": "c07",
+  "model": "claude-4-5-haiku-high",
+  "instance_id": "django__django-11179",
+  "index": 0,
+  "gold_hidden": [
+   "django/db/models/deletion.py"
+  ],
+  "followed_up": false,
+  "total_lines": 292,
+  "hidden_lines": 272
+ },
+ {
+  "case": "c08",
+  "model": "gpt-5-2-high",
+  "instance_id": "scikit-learn__scikit-learn-25102",
+  "index": 2,
+  "gold_hidden": [
+   "sklearn/base.py"
+  ],
+  "followed_up": false,
+  "total_lines": 13,
+  "hidden_lines": 2
+ },
+ {
+  "case": "c09",
+  "model": "gemini-3-flash-high",
+  "instance_id": "django__django-7530",
+  "index": 32,
+  "gold_hidden": [],
+  "followed_up": true,
+  "total_lines": 45,
+  "hidden_lines": 21
+ },
+ {
+  "case": "c10",
+  "model": "claude-4-5-sonnet-high",
+  "instance_id": "django__django-14351",
+  "index": 23,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 32,
+  "hidden_lines": 1
+ },
+ {
+  "case": "c11",
+  "model": "claude-4-5-haiku-high",
+  "instance_id": "astropy__astropy-13033",
+  "index": 0,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 42,
+  "hidden_lines": 22
+ },
+ {
+  "case": "c12",
+  "model": "claude-4-5-sonnet-high",
+  "instance_id": "django__django-15732",
+  "index": 58,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 12,
+  "hidden_lines": 2
+ },
+ {
+  "case": "c13",
+  "model": "gemini-3-flash-high",
+  "instance_id": "django__django-13128",
+  "index": 39,
+  "gold_hidden": [],
+  "followed_up": true,
+  "total_lines": 20,
+  "hidden_lines": 20
+ },
+ {
+  "case": "c14",
+  "model": "deepseek-3-2-high",
+  "instance_id": "django__django-13128",
+  "index": 20,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 10,
+  "hidden_lines": 4
+ },
+ {
+  "case": "c15",
+  "model": "deepseek-3-2-high",
+  "instance_id": "django__django-14351",
+  "index": 2,
+  "gold_hidden": [],
+  "followed_up": true,
+  "total_lines": 47,
+  "hidden_lines": 27
+ },
+ {
+  "case": "c16",
+  "model": "gemini-3-pro-high",
+  "instance_id": "scikit-learn__scikit-learn-11310",
+  "index": 56,
+  "gold_hidden": [
+   "sklearn/model_selection/_search.py"
+  ],
+  "followed_up": false,
+  "total_lines": 230,
+  "hidden_lines": 206
+ },
+ {
+  "case": "c17",
+  "model": "claude-4-5-opus-high",
+  "instance_id": "sympy__sympy-20916",
+  "index": 2,
+  "gold_hidden": [],
+  "followed_up": true,
+  "total_lines": 105,
+  "hidden_lines": 85
+ },
+ {
+  "case": "c18",
+  "model": "kimi-k2-5-high",
+  "instance_id": "sympy__sympy-20916",
+  "index": 0,
+  "gold_hidden": [
+   "sympy/printing/conventions.py"
+  ],
+  "followed_up": true,
+  "total_lines": 1482,
+  "hidden_lines": 1432
+ },
+ {
+  "case": "c19",
+  "model": "gpt-5-2-high",
+  "instance_id": "astropy__astropy-13453",
+  "index": 10,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 82,
+  "hidden_lines": 40
+ },
+ {
+  "case": "c20",
+  "model": "minimax-2-5-high",
+  "instance_id": "pylint-dev__pylint-4604",
+  "index": 0,
+  "gold_hidden": [
+   "pylint/checkers/variables.py",
+   "pylint/constants.py"
+  ],
+  "followed_up": true,
+  "total_lines": 822,
+  "hidden_lines": 792
+ },
+ {
+  "case": "c21",
+  "model": "deepseek-3-2-high",
+  "instance_id": "sphinx-doc__sphinx-8120",
+  "index": 2,
+  "gold_hidden": [
+   "sphinx/application.py",
+   "sphinx/locale/__init__.py"
+  ],
+  "followed_up": false,
+  "total_lines": 25,
+  "hidden_lines": 6
+ },
+ {
+  "case": "c22",
+  "model": "minimax-2-5-high",
+  "instance_id": "sympy__sympy-23262",
+  "index": 1,
+  "gold_hidden": [],
+  "followed_up": true,
+  "total_lines": 21,
+  "hidden_lines": 1
+ },
+ {
+  "case": "c23",
+  "model": "kimi-k2-5-high",
+  "instance_id": "sphinx-doc__sphinx-8120",
+  "index": 0,
+  "gold_hidden": [
+   "sphinx/application.py",
+   "sphinx/locale/__init__.py"
+  ],
+  "followed_up": true,
+  "total_lines": 515,
+  "hidden_lines": 495
+ },
+ {
+  "case": "c24",
+  "model": "minimax-2-5-high",
+  "instance_id": "sympy__sympy-11618",
+  "index": 0,
+  "gold_hidden": [
+   "sympy/geometry/point.py"
+  ],
+  "followed_up": false,
+  "total_lines": 1106,
+  "hidden_lines": 1086
+ },
+ {
+  "case": "c25",
+  "model": "gemini-3-pro-high",
+  "instance_id": "sympy__sympy-16597",
+  "index": 5,
+  "gold_hidden": [
+   "sympy/core/assumptions.py",
+   "sympy/core/power.py"
+  ],
+  "followed_up": false,
+  "total_lines": 84,
+  "hidden_lines": 42
+ },
+ {
+  "case": "c26",
+  "model": "gpt-5-mini",
+  "instance_id": "astropy__astropy-13453",
+  "index": 2,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 70,
+  "hidden_lines": 59
+ },
+ {
+  "case": "c27",
+  "model": "claude-4-6-opus",
+  "instance_id": "django__django-15732",
+  "index": 0,
+  "gold_hidden": [
+   "django/db/backends/base/schema.py"
+  ],
+  "followed_up": false,
+  "total_lines": 55,
+  "hidden_lines": 35
+ },
+ {
+  "case": "c28",
+  "model": "kimi-k2-5-high",
+  "instance_id": "sympy__sympy-11618",
+  "index": 28,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 9,
+  "hidden_lines": 4
+ },
+ {
+  "case": "c29",
+  "model": "gpt-5-mini",
+  "instance_id": "django__django-12754",
+  "index": 1,
+  "gold_hidden": [
+   "django/db/migrations/autodetector.py"
+  ],
+  "followed_up": false,
+  "total_lines": 159,
+  "hidden_lines": 133
+ },
+ {
+  "case": "c30",
+  "model": "glm-5-high",
+  "instance_id": "django__django-15499",
+  "index": 0,
+  "gold_hidden": [
+   "django/db/migrations/operations/models.py"
+  ],
+  "followed_up": false,
+  "total_lines": 2742,
+  "hidden_lines": 2721
+ },
+ {
+  "case": "c31",
+  "model": "deepseek-3-2-high",
+  "instance_id": "django__django-12754",
+  "index": 8,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 30,
+  "hidden_lines": 20
+ },
+ {
+  "case": "c32",
+  "model": "gemini-3-pro-high",
+  "instance_id": "django__django-15499",
+  "index": 0,
+  "gold_hidden": [],
+  "followed_up": null,
+  "total_lines": 12894,
+  "hidden_lines": 3441
+ },
+ {
+  "case": "c33",
+  "model": "kimi-k2-5-high",
+  "instance_id": "sympy__sympy-20916",
+  "index": 24,
+  "gold_hidden": [
+   "sympy/printing/conventions.py"
+  ],
+  "followed_up": false,
+  "total_lines": 37,
+  "hidden_lines": 12
+ },
+ {
+  "case": "c34",
+  "model": "claude-4-6-opus",
+  "instance_id": "sphinx-doc__sphinx-8120",
+  "index": 0,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 33,
+  "hidden_lines": 3
+ },
+ {
+  "case": "c35",
+  "model": "gemini-3-flash-high",
+  "instance_id": "pallets__flask-5014",
+  "index": 58,
+  "gold_hidden": [],
+  "followed_up": false,
+  "total_lines": 42,
+  "hidden_lines": 23
+ },
+ {
+  "case": "c36",
+  "model": "claude-4-5-opus-high",
+  "instance_id": "django__django-15732",
+  "index": 3,
+  "gold_hidden": [
+   "django/db/backends/base/schema.py"
+  ],
+  "followed_up": true,
+  "total_lines": 65,
+  "hidden_lines": 27
+ },
+ {
+  "case": "c37",
+  "model": "gpt-5-2-high",
+  "instance_id": "sympy__sympy-16766",
+  "index": 7,
+  "gold_hidden": [
+   "sympy/printing/pycode.py"
+  ],
+  "followed_up": false,
+  "total_lines": 65,
+  "hidden_lines": 55
+ },
+ {
+  "case": "c38",
+  "model": "claude-4-5-opus-high",
+  "instance_id": "django__django-14007",
+  "index": 0,
+  "gold_hidden": [
+   "django/db/models/sql/compiler.py"
+  ],
+  "followed_up": false,
+  "total_lines": 2691,
+  "hidden_lines": 2660
+ },
+ {
+  "case": "c39",
+  "model": "claude-4-5-sonnet-high",
+  "instance_id": "django__django-13128",
+  "index": 1,
+  "gold_hidden": [
+   "django/db/models/expressions.py"
+  ],
+  "followed_up": false,
+  "total_lines": 138,
+  "hidden_lines": 118
+ },
+ {
+  "case": "c40",
+  "model": "claude-4-6-opus",
+  "instance_id": "pylint-dev__pylint-4604",
+  "index": 2,
+  "gold_hidden": [
+   "pylint/checkers/variables.py"
+  ],
+  "followed_up": false,
+  "total_lines": 58,
+  "hidden_lines": 38
+ }
+]
